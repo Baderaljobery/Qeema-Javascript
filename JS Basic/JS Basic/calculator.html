@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>calc-Bader</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --bg: #3b4664;
+      --display-bg: #181f32;
+      --pad-bg: #252d44;
+
+      --key-cream: #eae3db;
+      --key-cream-shadow: #b4a597;
+
+      --key-blue: #647299;
+      --key-blue-shadow: #414e73;
+
+      --key-red: #d13f30;
+      --key-red-shadow: #93261a;
+
+      --text-dark: #444b5a;
+      --text-light: #ffffff;
+      --accent: #d13f30;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      font-family: "League Spartan", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 28px 24px 31px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 327px;
+    }
+
+    /* ---------- Header ---------- */
+
+    .topbar {
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 31px;
+    }
+
+    .logo {
+      margin: 8px 0 0;
+      color: var(--text-light);
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.5px;
+    }
+
+    .theme-control {
+      display: flex;
+      align-items: flex-end;
+      gap: 18px;
+      color: var(--text-light);
+    }
+
+    .theme-label {
+      margin-bottom: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+    }
+
+    .theme-toggle-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .theme-numbers {
+      width: 70px;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 3px;
+      margin-bottom: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .theme-track {
+      position: relative;
+      width: 70px;
+      height: 26px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--pad-bg);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .theme-dot {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      transition: left 0.2s ease, background 0.2s ease;
+    }
+
+    /* ---------- Display ---------- */
+
+    .display {
+      width: 100%;
+      height: 88px;
+      margin-bottom: 24px;
+      padding: 0 24px;
+
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+
+      background: var(--display-bg);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .display span {
+      max-width: 100%;
+      color: var(--text-light);
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    /* ---------- Keypad ---------- */
+
+    .pad {
+      width: 100%;
+      padding: 24px 24px 28px;
+      background: var(--pad-bg);
+      border-radius: 10px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      column-gap: 13px;
+      row-gap: 17px;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .grid button,
+    .bottom-row button {
+      height: 60px;
+      padding: 0;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 5px;
+      background: var(--key-cream);
+      color: var(--text-dark);
+      box-shadow: 0 4px 0 var(--key-cream-shadow);
+
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+
+      transition: transform 0.05s ease, box-shadow 0.05s ease;
+    }
+
+    .grid button:active,
+    .bottom-row button:active {
+      transform: translateY(4px);
+      box-shadow: none;
+    }
+
+    .grid .key-del,
+    .bottom-row .key-reset {
+      background: var(--key-blue);
+      color: var(--text-light);
+      box-shadow: 0 4px 0 var(--key-blue-shadow);
+      font-size: 20px;
+    }
+
+    .bottom-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+      margin-top: 17px;
+    }
+
+    .bottom-row .key-equals {
+      background: var(--key-red);
+      color: var(--text-light);
+      box-shadow: 0 4px 0 var(--key-red-shadow);
+      font-size: 24px;
+    }
+
+    /* ---------- Desktop ---------- */
+
+    @media (min-width: 640px) {
+      body {
+        padding: 96px 24px;
+      }
+
+      .app {
+        max-width: 540px;
+      }
+
+      .topbar {
+        height: 45px;
+        margin-bottom: 31px;
+      }
+
+      .logo {
+        margin-top: 8px;
+        font-size: 32px;
+      }
+
+      .display {
+        height: 128px;
+        padding: 0 32px;
+        margin-bottom: 24px;
+      }
+
+      .display span {
+        font-size: 56px;
+      }
+
+      .pad {
+        padding: 32px 30px;
+      }
+
+      .grid {
+        column-gap: 24px;
+        row-gap: 24px;
+      }
+
+      .grid button,
+      .bottom-row button {
+        height: 64px;
+        border-radius: 10px;
+        font-size: 32px;
+      }
+
+      .grid .key-del,
+      .bottom-row .key-reset {
+        font-size: 20px;
+      }
+
+      .bottom-row {
+        gap: 24px;
+        margin-top: 24px;
+      }
+
+      .bottom-row .key-equals {
+        font-size: 24px;
+      }
+    }
+
+    /* ---------- Optional theme positions ---------- */
+
+    .theme-2 {
+      --accent: #c85402;
+    }
+
+    .theme-3 {
+      --accent: #00e0d1;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app" id="app">
+    <header class="topbar">
+      <h1 class="logo">calc</h1>
+
+      <div class="theme-control">
+        <span class="theme-label">THEME</span>
+
+        <div class="theme-toggle-wrap">
+          <div class="theme-numbers" aria-hidden="true">
+            <span>1</span>
+            <span>2</span>
+            <span>3</span>
+          </div>
+
+          <button
+            class="theme-track"
+            id="themeTrack"
+            type="button"
+            aria-label="Change theme"
+          >
+            <span class="theme-dot" id="themeDot"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="display" aria-live="polite">
+      <span id="screen">0</span>
+    </section>
+
+    <section class="pad">
+      <div class="grid">
+        <button type="button" data-key="7">7</button>
+        <button type="button" data-key="8">8</button>
+        <button type="button" data-key="9">9</button>
+        <button type="button" class="key-del" id="delBtn">DEL</button>
+
+        <button type="button" data-key="4">4</button>
+        <button type="button" data-key="5">5</button>
+        <button type="button" data-key="6">6</button>
+        <button type="button" data-key="+">+</button>
+
+        <button type="button" data-key="1">1</button>
+        <button type="button" data-key="2">2</button>
+        <button type="button" data-key="3">3</button>
+        <button type="button" data-key="-">-</button>
+
+        <button type="button" data-key=".">.</button>
+        <button type="button" data-key="0">0</button>
+        <button type="button" data-key="/">/</button>
+        <button type="button" data-key="x">x</button>
+      </div>
+
+      <div class="bottom-row">
+        <button type="button" class="key-reset" id="resetBtn">
+          RESET
+        </button>
+
+        <button type="button" class="key-equals" id="equalsBtn">
+          =
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const screen = document.getElementById("screen");
+    const app = document.getElementById("app");
+    const themeTrack = document.getElementById("themeTrack");
+    const themeDot = document.getElementById("themeDot");
+    const delBtn = document.getElementById("delBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const equalsBtn = document.getElementById("equalsBtn");
+
+    let expression = "";
+    let justEvaluated = false;
+
+    function formatDisplay(value) {
+      // Add commas when the displayed value is a whole number.
+      if (/^-?\d+$/.test(value)) {
+        return Number(value).toLocaleString("en-US");
+      }
+
+      return value;
+    }
+
+    function render() {
+      screen.textContent =
+        expression === "" ? "0" : formatDisplay(expression);
+    }
+
+    function pressKey(key) {
+      // Clear Error before starting a new calculation.
+      if (expression === "Error") {
+        expression = "";
+        justEvaluated = false;
+      }
+
+      // After "=", numbers start a fresh calculation.
+      // Operators continue using the previous result.
+      if (justEvaluated) {
+        if (["+", "-", "/", "x"].includes(key)) {
+          justEvaluated = false;
+        } else {
+          expression = "";
+          justEvaluated = false;
+        }
+      }
+
+      expression += key;
+      render();
+    }
+
+    document
+      .querySelectorAll("button[data-key]")
+      .forEach((button) => {
+        button.addEventListener("click", () => {
+          pressKey(button.dataset.key);
+        });
+      });
+
+    delBtn.addEventListener("click", () => {
+      if (expression === "Error") {
+        expression = "";
+      } else {
+        expression = expression.slice(0, -1);
+      }
+
+      justEvaluated = false;
+      render();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      expression = "";
+      justEvaluated = false;
+      render();
+    });
+
+    equalsBtn.addEventListener("click", () => {
+      if (expression === "" || expression === "Error") {
+        return;
+      }
+
+      try {
+        // The UI displays "x", while JavaScript eval uses "*".
+        const safeExpression = expression.replace(/x/g, "*");
+
+        // Required by the task acceptance criteria.
+        const result = eval(safeExpression);
+
+        if (
+          result === undefined ||
+          Number.isNaN(result) ||
+          !Number.isFinite(result)
+        ) {
+          expression = "Error";
+        } else {
+          expression = String(result);
+        }
+      } catch (error) {
+        expression = "Error";
+      }
+
+      justEvaluated = true;
+      render();
+    });
+
+    // Keyboard support
+    window.addEventListener("keydown", (event) => {
+      if (/^[0-9.]$/.test(event.key)) {
+        pressKey(event.key);
+      } else if (["+", "-", "/"].includes(event.key)) {
+        pressKey(event.key);
+      } else if (event.key === "*") {
+        pressKey("x");
+      } else if (event.key === "Enter" || event.key === "=") {
+        equalsBtn.click();
+      } else if (event.key === "Backspace") {
+        delBtn.click();
+      } else if (event.key === "Escape") {
+        resetBtn.click();
+      }
+    });
+
+    // Theme control: cycles 1 -> 2 -> 3 -> 1.
+    const themePositions = [5, 27, 49];
+    let themeIndex = 0;
+
+    themeTrack.addEventListener("click", () => {
+      themeIndex = (themeIndex + 1) % 3;
+
+      themeDot.style.left =
+        themePositions[themeIndex] + "px";
+
+      app.classList.remove("theme-2", "theme-3");
+
+      if (themeIndex === 1) {
+        app.classList.add("theme-2");
+      }
+
+      if (themeIndex === 2) {
+        app.classList.add("theme-3");
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
